@@ -43,6 +43,7 @@ let l;try{l=localStorage.getItem('ripple-lang')}catch{}
 set(l||(navigator.language.startsWith('zh')?'zh':'en'));btn.onclick=()=>set(root.lang==='zh'?'en':'zh');
 for(const b of document.querySelectorAll('[data-open]'))b.onclick=()=>document.getElementById(b.dataset.open).showModal();
 for(const d of document.querySelectorAll('dialog'))d.onclick=e=>{if(e.target===d)d.close()};
+if(['#get','#write'].includes(location.hash)){document.querySelector(location.hash).showModal();history.replaceState(null,'',location.pathname)}
 // On GitHub Pages the address says whose repository this is, so the links find the latest release by themselves.
 const user=location.hostname.match(/^([^.]+)\.github\.io$/),repo=location.pathname.split('/')[1]&&!location.pathname.split('/')[1].includes('.')?location.pathname.split('/')[1]:user&&user[0];
 if(user)for(const a of document.querySelectorAll('[data-file]'))a.href=`https://github.com/${user[1]}/${repo}/releases/latest/download/${a.dataset.file}`;
