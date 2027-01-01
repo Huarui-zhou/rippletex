@@ -1,12 +1,12 @@
 # RippleTeX
 
-Write piano music as short text, see the score, and hear it. Free for Mac.
+Write piano music as short text, see the score, and hear it. Free for Mac and Windows.
 
-用文字写钢琴谱，看到乐谱，马上听到它。Mac 版免费下载。
+用文字写钢琴谱，看到乐谱，马上听到它。Mac 和 Windows 版免费下载。
 
 ![The RippleTeX editor](img/editor-en.png)
 
-- **Download / 下载**: see [Releases](../../releases/latest). Needs macOS 13 or later.
+- **Download / 下载**: see [Releases](../../releases/latest). macOS 13 or later, Windows 10 or 11.
 - **Guide / 使用说明**: open the website of this project.
 - **Feedback / 反馈**: huarui.z98@gmail.com
 
