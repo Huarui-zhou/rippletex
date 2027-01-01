@@ -21,6 +21,10 @@ ol{margin:0 0 20px;padding-left:1.3em;color:var(--soft)}li{margin:0 0 6px}.mail{
 @media (max-width:560px){.go{gap:8px}.go>*{padding:9px 13px;font-size:15.5px}}
 @media (max-width:700px){.n.s{display:none}}
 details{border-bottom:1px solid var(--line);padding:0 2px 10px;margin:0 0 12px}summary{cursor:pointer;color:var(--deep)}details ol{margin:10px 0 0}#get .close{margin-top:8px}
+/* on a computer the whole page, music included, fits the window */
+@media (min-width:900px){#lang{position:absolute;top:0;right:0}body{grid-template-rows:1fr auto}main{max-width:820px;margin:28px auto 8px}.band{margin-top:8px}}
+@media (min-width:900px) and (max-height:980px){body{font-size:16px;line-height:1.7}main{max-width:900px;margin:20px auto 4px;padding:24px 40px 26px}h1{font-size:26px;margin-bottom:12px}p{margin-bottom:11px}.name{margin-bottom:16px}.go>*{padding:7px 18px;font-size:15px}.band{margin-top:4px}}
+@media (min-width:900px) and (max-height:680px){body{font-size:15px;line-height:1.6}main{max-width:980px;margin:12px auto 2px;padding:18px 36px 20px}h1{font-size:23px;margin-bottom:8px}p{margin-bottom:8px}.name{margin-bottom:12px}.go>*{padding:5px 16px;font-size:14px}.band{height:92px;margin-top:0}}
 </style></head><body><button id="lang"></button>
 <main><h1>RippleTeX</h1>
 <div lang="zh"><p>我学钢琴的时候，一直想找一款简单方便的记谱工具，但我找到的软件要么收费，要么用起来很麻烦。学数学时，我喜欢用 LaTeX 写笔记，复杂的公式用几行文字就能准确地写下来。我想，曲子能不能也这样写？</p>
