@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repertoire · RippleTeX</title><meta name="description" content="Piano music as RippleTeX files: Bach, Mozart, Beethoven, Chopin, Liszt, Tchaikovsky and more. Every score names its source and license. RippleTeX 曲库。">
+<link rel="icon" href="img/icon.png"><style>
+:root{--ink:#0b2636;--deep:#176997;--blue:#1b75cb;--sky:#a6d9f7;--mist:#daebdf;--soft:#1d4459;--line:#a6d9f7;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;font:16px/1.7 system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky) 0,#c6e5ee 480px,var(--mist) 1000px) no-repeat var(--mist)}
+:root[lang=zh] [lang=en],:root[lang=en] [lang=zh]{display:none!important}
+button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}a{color:var(--blue);text-underline-offset:4px}
+.top{display:flex;justify-content:space-between;max-width:900px;margin:0 auto;padding:18px 20px 0;font-size:14px}.top a{color:var(--soft);text-decoration:none}.top a:hover,#lang:hover{color:var(--ink)}#lang{padding:0;color:var(--soft)}
+main{max-width:900px;margin:14px auto 48px;padding:32px 40px 40px;width:calc(100% - 32px);background:#ffffffa8;border:1px solid #ffffff99;border-radius:18px}
+h1{color:var(--deep);font-size:30px;line-height:1.3;font-weight:600;margin:0 0 12px}h2{color:var(--deep);font-size:20px;font-weight:600;margin:0 0 10px}p{margin:0 0 12px;text-wrap:pretty}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:22px 0 10px}#q{flex:1 1 260px;min-width:0;padding:9px 14px;border:1px solid var(--deep);border-radius:8px;background:#fff}#q::placeholder{color:#4d7186}
+.tools label{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--soft)}.tools label input{width:17px;height:17px;accent-color:var(--blue)}
+.eras{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:0 0 16px}.eras button{padding:3px 0;color:var(--soft);border-bottom:2px solid transparent}.eras button:hover{color:var(--ink)}.eras [aria-pressed=true]{color:var(--blue);border-color:var(--blue);font-weight:600}
+#count{font-size:14px;color:var(--soft);margin:0 0 4px}
+.c{border-top:1px solid var(--line)}.c:last-child{border-bottom:1px solid var(--line)}.h{display:flex;align-items:baseline;gap:10px;width:100%;padding:12px 2px;text-align:left}.h b{font-weight:600;color:var(--deep)}.h:hover b{text-decoration:underline;text-underline-offset:4px}.h span{color:var(--soft);font-size:14px}.h .k{margin-left:auto;font-variant-numeric:tabular-nums}
+.in{padding:0 0 18px}.all{display:inline-block;font-size:14px;margin:0 2px 8px}h3{font-size:14px;font-weight:600;color:var(--soft);margin:16px 2px 4px}
+.r{display:flex;align-items:baseline;gap:4px 12px;width:100%;padding:7px 2px;text-align:left;border-bottom:1px solid #a6d9f766;line-height:1.5}.r:hover .t{color:var(--blue)}.r .t{flex:1;min-width:0}.r i{font-style:normal;display:inline-block;color:var(--soft);font-size:14px;margin-left:8px}.r .l{font-size:13px;color:var(--soft);white-space:nowrap}.r .nc{color:#9a3b12}
+.v{background:#fff;border-radius:10px;margin:8px 0 14px;padding:14px 18px 16px}.v img{display:block;width:100%;height:auto;margin:0 0 10px}.v p{font-size:14px;color:var(--soft);margin:0 0 12px;line-height:1.6;overflow-wrap:anywhere}.get{display:inline-block;padding:7px 18px;border-radius:8px;background:var(--blue);color:#fff}.get:hover{background:var(--deep)}.ph{background:#f1f8fb}
+.about{margin-top:36px}.about li{margin:0 0 6px}.about ul{margin:0 0 14px;padding-left:1.2em}
+@media (max-width:560px){main{padding:24px 18px 28px}h1{font-size:26px}.r .l{font-size:12px}.v{padding:10px 12px 14px;margin-left:-8px;margin-right:-8px}}
+</style></head><body>
+<div class="top"><a href="index.html">RippleTeX</a><button id="lang"></button></div>
+<main><h1><span lang="zh">曲库</span><span lang="en">Repertoire</span></h1>
+<p lang="zh">这里有 <span class="n"></span> 首钢琴曲，都是 RippleTeX 文件。下载后在软件里用 File → Open 打开，就能看谱、修改和播放。</p>
+<p lang="en"><span class="n"></span> piano pieces as RippleTeX files. Download one and open it with File → Open to read, change or play it.</p>
+<p lang="zh">乐曲都已进入公共领域，乐谱都有公开许可，每首标明了出处。<a href="#about">版权说明</a></p>
+<p lang="en">The music is in the public domain, the scores are openly licensed, and each one names its source. <a href="#about">About the licenses</a></p>
+<div class="tools"><input id="q" type="search" autocomplete="off"><label><input id="free" type="checkbox"><span lang="zh">只看可以商用的</span><span lang="en">Commercial use allowed</span></label></div>
+<div class="eras" id="eras"></div><p id="count" role="status"></p><div id="list"></div>
+<section class="about" id="about"><h2><span lang="zh">版权说明</span><span lang="en">Sources and licenses</span></h2>
+<div lang="zh"><p>这些乐曲的作者去世都已超过 70 年，乐曲本身可以自由使用。电子乐谱由下面的机构和志愿者制作，并以公开许可发布，RippleTeX 把它们转换成了自己的格式。</p>
+<ul><li><a href="https://chopinscores.org">肖邦研究院（NIFC）</a>：肖邦作品的初版乐谱，CC BY 4.0。</li><li><a href="https://www.mutopiaproject.org">Mutopia Project</a>：志愿者录入的古典乐谱，CC0、CC BY 或 CC BY-SA。</li><li><a href="https://github.com/DCMLab">Digital and Cognitive Musicology Lab（DCMLab）</a>：贝多芬、莫扎特、李斯特和柴可夫斯基的部分作品，CC BY-NC-SA 4.0，只能用于非商业用途。</li><li>民歌的钢琴编配由 RippleTeX 制作，CC0。</li></ul>
+<p>各种许可的意思：</p><ul><li>CC0、公共领域：可以随意使用。</li><li>CC BY：可以随意使用，需要注明出处。</li><li>CC BY-SA：同上，改编后要用相同的许可发布。</li><li>CC BY-NC-SA：同上，并且不能用于商业用途。</li></ul>
+<p>每个文件的开头都写着来源和许可，转发或改编时请保留。转换时做了一些改动，例如速度数字没有原始标记时用了建议值，个别音符没有收入，文件里都有说明。如果发现错误或版权问题，请写信到 <a href="mailto:huarui.z98@gmail.com?subject=RippleTeX%20repertoire">huarui.z98@gmail.com</a>。</p></div>
+<div lang="en"><p>All the composers died more than 70 years ago, so the music itself is free to use. The digital scores were made by the institutions and volunteers below and released under open licenses. RippleTeX converted them to its own format.</p>
+<ul><li><a href="https://chopinscores.org">The Fryderyk Chopin Institute (NIFC)</a>: first editions of Chopin, CC BY 4.0.</li><li><a href="https://www.mutopiaproject.org">The Mutopia Project</a>: classical scores entered by volunteers, CC0, CC BY or CC BY-SA.</li><li><a href="https://github.com/DCMLab">Digital and Cognitive Musicology Lab (DCMLab)</a>: some works of Beethoven, Mozart, Liszt and Tchaikovsky, CC BY-NC-SA 4.0, for non-commercial use only.</li><li>The folk songs were arranged for RippleTeX, CC0.</li></ul>
+<p>What the licenses mean:</p><ul><li>CC0, public domain: use it in any way.</li><li>CC BY: use it in any way and name the source.</li><li>CC BY-SA: the same, and share changed versions under the same license.</li><li>CC BY-NC-SA: the same, and no commercial use.</li></ul>
+<p>The first lines of every file give its source and license. Please keep them when you share or change a file. Some things changed in the conversion: a suggested tempo number stands where the source has none, and a few notes are left out. Each file says so. If you find a mistake or a copyright problem, please write to <a href="mailto:huarui.z98@gmail.com?subject=RippleTeX%20repertoire">huarui.z98@gmail.com</a>.</p></div></section></main>
+<script>
+const $=s=>document.querySelector(s),root=document.documentElement,btn=$('#lang'),zh=()=>root.lang==='zh';
+const ERA={'':'全部','Baroque':'巴洛克','Classical':'古典','Romantic':'浪漫','Impressionist and modern':'印象派与近代','Ragtime':'拉格泰姆','Folk':'民乐'};
+const NAME={"bach":"巴赫","handel":"亨德尔","scarlatti":"斯卡拉蒂","rameau":"拉莫","pachelbel":"帕赫贝尔","froberger":"弗罗贝格尔","fischer":"菲舍尔","bach-cpe":"C. P. E. 巴赫","mozart":"莫扎特","haydn":"海顿","beethoven":"贝多芬","clementi":"克莱门蒂","kuhlau":"库劳","czerny":"车尔尼","dussek":"杜塞克","schubert":"舒伯特","schumann":"舒曼","mendelssohn":"门德尔松","liszt":"李斯特","chopin":"肖邦","brahms":"勃拉姆斯","burgmuller":"布格缪勒","field":"菲尔德","bizet":"比才","grieg":"格里格","mussorgsky":"穆索尔斯基","rimsky-korsakov":"里姆斯基-科萨科夫","tchaikovsky":"柴可夫斯基","rachmaninoff":"拉赫玛尼诺夫","scriabin":"斯克里亚宾","albeniz":"阿尔贝尼斯","alkan":"阿尔坎","debussy":"德彪西","satie":"萨蒂","bartok":"巴托克","joplin":"乔普林","turpin":"特平","hunter":"亨特","folk-songs":"民歌","swedish-folk-dances":"瑞典民间舞曲","benda":"本达","pleyel":"普莱耶尔","wanhal":"万哈尔","andre":"安德烈","muller":"缪勒","ii":"约翰·施特劳斯","strauss":"约翰·施特劳斯","pejacevic":"佩亚切维奇"};
+const KW={"茉莉花":"jasmine","小白菜":"cabbage","送别":"farewell","樱花":"sakura","绿袖子":"greensleeves","友谊地久天长":"auld","奇异恩典":"amazing","月光":"moonlight clair","致爱丽丝":"elise","悲怆":"path","热情":"appassionata","黎明":"waldstein","暴风雨":"tempest","告别":"adieux","田园":"pastoral","四季":"seasons","六月":"june","船歌":"barcarolle","儿童曲集":"children's","杜姆卡":"dumka","天鹅湖":"swan","夜曲":"nocturne","圆舞曲":"waltz","练习曲":"etude étude","前奏曲":"prelude prélude","玛祖卡":"mazurka","波兰舞曲":"polonaise","叙事曲":"ballade","谐谑曲":"scherzo","即兴曲":"impromptu","奏鸣曲":"sonata","小奏鸣曲":"sonatina","小步舞曲":"minuet menuet","哥德堡":"goldberg","平均律":"well-tempered","创意曲":"invention","土耳其":"turca","童年情景":"kinderszenen","梦幻曲":"träumerei","图画展览会":"pictures","阿拉伯":"arabesque","吉诺佩迪":"gymnop","裸体歌舞":"gymnop","旅行岁月":"pèlerinage","安慰":"consolation","无词歌":"song without","蓝色多瑙河":"danube","赋格":"fugue"};
+const fold=t=>t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let D,era='',open=null;
+function set(l){root.lang=l;btn.textContent=zh()?'English':'中文';document.title=zh()?'曲库 · RippleTeX':'Repertoire · RippleTeX';$('#q').placeholder=zh()?'搜索曲名、作曲家或作品号':'Search title, composer or opus';$('#q').setAttribute('aria-label',$('#q').placeholder);try{localStorage.setItem('ripple-lang',l)}catch{}if(D)draw()}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const nc=s=>s[2].includes('NC');
+async function part(c,at,n){const u=`repertoire/${c.s}.zip`;if(c.buf)return c.buf.slice(at,at+n);const r=await fetch(u,{headers:{Range:`bytes=${at}-${at+n-1}`}});if(!r.ok)throw 0;const b=await r.arrayBuffer();if(r.status===206)return b;c.buf=b;return b.slice(at,at+n)}
+async function tex(c,p){return new Response(new Blob([await part(c,p[6],p[7])]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob()}
+function view(c,p){const v=el('div','v'),s=c.src[p[4]],im=el('img','ph');im.width=1000;im.height=p[10];im.alt=(zh()?'开头几小节：':'First bars of ')+p[0];v.append(im);
+ part(c,p[8],p[9]).then(b=>{im.src=URL.createObjectURL(new Blob([b],{type:'image/webp'}));im.className=''}).catch(()=>{im.remove()});
+ const q=el('p');const link=(t,u)=>{if(!u)return document.createTextNode(t);const a=el('a','',t);a.href=u;return a};
+ if(p[5])q.append((zh()?'版本：':'Edition: ')+p[5]+(zh()?'。':'. '));q.append(zh()?'乐谱：':'Score: ',link(s[0],s[1]),zh()?'。许可：':'. License: ',link(s[2],s[3]),zh()?'。':'.');if(nc(s))q.append(zh()?'只能用于非商业用途。':' Non-commercial use only.');
+ const g=el('button','get',zh()?'下载 .tex':'Download .tex');g.onclick=async()=>{g.disabled=true;try{const a=el('a');a.href=URL.createObjectURL(await tex(c,p));a.download=p[3]+'.tex';document.body.append(a);a.click();a.remove()}catch{g.textContent=zh()?'没下载成功，再点一次':'That did not work. Try again'}g.disabled=false};v.append(q,g);return v}
+function fill(box,c,ps){const a=el('a','all',(zh()?`下载全部 ${c.p.length} 首（`:`Download all ${c.p.length} (`)+(c.z/1e6).toFixed(1)+(zh()?' MB）':' MB)'));a.href=`repertoire/${c.s}.zip`;a.download=c.c+' for RippleTeX.zip';box.append(a);let g='';
+ for(const p of ps){if(p[2]&&p[2]!==g)box.append(el('h3','',g=p[2]));const r=el('button','r'),t=el('span','t',p[0]),s=c.src[p[4]];if(p[1])t.append(el('i','',p[1]));r.append(t,el('span','l'+(nc(s)?' nc':''),nc(s)?(zh()?'非商业':'Non-commercial'):s[2]));r.setAttribute('aria-expanded','false');
+  r.onclick=()=>{const n=r.nextElementSibling;if(n&&n.className==='v'){n.remove();r.setAttribute('aria-expanded','false')}else{r.after(view(c,p));r.setAttribute('aria-expanded','true')}};box.append(r)}}
+function draw(){const E=$('#eras');E.replaceChildren(...Object.keys(ERA).map(k=>{const b=el('button','',zh()?ERA[k]:k||'All');b.setAttribute('aria-pressed',k===era);b.onclick=()=>{era=k;draw()};return b}));
+ let q=fold($('#q').value.trim());const alts=[q];for(const k in KW)if(q&&k.includes(q)||q.includes(k))for(const w of KW[k].split(' '))alts.push(fold(q.replace(k,' '+w+' ').replace(q,k.includes(q)?w:q)));
+ const hit=t=>alts.some(a=>a.trim().split(/\s+/).every(w=>t.includes(w)));const free=$('#free').checked,list=$('#list');list.replaceChildren();let n=0,shown=[];
+ for(const c of D.c){if(era&&c.e!==era)continue;const nm=fold(c.c+' '+(NAME[c.s]||''));const ps=c.p.filter(p=>(!free||!nc(c.src[p[4]]))&&(!q||hit(nm+' '+fold(p[0]+' '+p[1]+' '+p[2]))));if(!ps.length)continue;n+=ps.length;shown.push([c,ps])}
+ for(const [c,ps] of shown){const d=el('div','c'),h=el('button','h'),z=NAME[c.s],b=el('b','',zh()&&z?z:c.c);h.append(b);if(c.y)h.append(el('span','',c.y.replace('-','–')));h.append(el('span','k',ps.length));const box=el('div','in');let full=false;const tog=on=>{box.hidden=!on;h.setAttribute('aria-expanded',on);if(on&&!full){full=true;fill(box,c,ps)}};h.onclick=()=>{tog(box.hidden);open=box.hidden?null:c.s};d.append(h,box);list.append(d);tog(!!q&&(n<=60||shown.length===1)||open===c.s)}
+ $('#count').textContent=n?(zh()?`${n} 首`:`${n} pieces`):(zh()?'没有找到，换个词试试':'Nothing found. Try another word.')}
+btn.onclick=()=>set(zh()?'en':'zh');let l;try{l=localStorage.getItem('ripple-lang')}catch{}set(l||(navigator.language.startsWith('zh')?'zh':'en'));
+$('#q').oninput=draw;$('#free').onchange=draw;
+fetch('repertoire/index.json').then(r=>r.json()).then(d=>{D=d;for(const e of document.querySelectorAll('.n'))e.textContent=d.n;draw()}).catch(()=>$('#count').textContent=zh()?'曲目没有加载出来，请刷新页面。':'The list did not load. Please refresh the page.');
+</script></body></html>
