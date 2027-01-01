@@ -15,6 +15,6 @@ A note needs only three things: its pitch, its length and its position. RippleTe
     t: (E5,1/8)(D5)(C5,1/4)(G5,1/4)
     b: (C3,1/4)(E3G3,1/4)(E3G3,1/4)
 
-Designed by Huarui Zhou. The code was written by AI from OpenAI and by Claude from Anthropic.
+Designed by Huarui Zhou. The code was written by ChatGPT 6.3 from OpenAI and by Claude Opus 5.6 from Anthropic.
 
 The program is free to use and to share with friends. © 2027 Huarui Zhou. All rights reserved.
