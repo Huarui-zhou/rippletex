@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI prompt · RippleTeX</title><meta name="description" content="One text that teaches an AI to write RippleTeX scores. 一份教 AI 写谱的提示词。"><link rel="icon" href="img/icon.png"><link rel="stylesheet" href="site.css?v=2.0"><style>main{max-width:860px}#prompt{margin:0;padding:18px 20px;max-height:60vh;overflow:auto;background:#fff;border-radius:12px;font:13px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}#copy{font-size:18px;padding:13px 30px}</style>
+<script>try{document.documentElement.lang=localStorage.getItem('ripple-lang')||'en'}catch{}</script></head><body class="" data-zh="AI 提示词 · RippleTeX" data-en="AI prompt · RippleTeX">
+<header class="top"><details class="menu"><summary aria-haspopup="true"><i></i><span lang="zh">菜单</span><span lang="en">Menu</span></summary><nav><a href="index.html"><span lang="zh">主页</span><span lang="en">Home</span></a><a href="about.html"><span lang="zh">介绍</span><span lang="en">About</span></a><a href="download.html"><span lang="zh">下载</span><span lang="en">Download</span></a><a href="repertoire.html"><span lang="zh">曲库</span><span lang="en">Repertoire</span></a><a href="guide.html"><span lang="zh">使用说明</span><span lang="en">User guide</span></a><a href="ai.html" aria-current=page><span lang="zh">AI 提示词</span><span lang="en">AI prompt</span></a><a href="updates.html"><span lang="zh">更新记录</span><span lang="en">What is new</span></a><a href="feedback.html"><span lang="zh">反馈</span><span lang="en">Feedback</span></a></nav></details><a class="brand" href="index.html">RippleTeX</a><button id="lang" type="button"></button></header>
+<main><h1><span lang="zh">AI 提示词</span><span lang="en">AI prompt</span></h1>
+<p><span lang="zh">这份英文提示词会教 AI 写 RippleTeX 乐谱。你不用看懂它，复制就行。</span><span lang="en">This text teaches an AI to write RippleTeX scores. You need not read it. Just copy it.</span></p>
+<div class="row"><button class="btn" id="copy" type="button"><span lang="zh">复制提示词</span><span lang="en">Copy the prompt</span></button><span id="done" role="status" class="soft"></span></div>
+<h2><span lang="zh">怎么用</span><span lang="en">How to use it</span></h2><ol><li lang="zh">点上面的按钮，把提示词粘贴到 AI 的对话里。</li><li lang="en">Click the button and paste the prompt into a chat with an AI.</li><li lang="zh">附上谱子的照片或 PDF，或者写一句要求，例如“写一首 16 小节的摇篮曲，G 大调，小提琴和钢琴”。</li><li lang="en">Add a picture or a PDF of the score, or say what you would like, such as “a 16-bar lullaby in G major for violin and piano”.</li><li lang="zh">把 AI 写的全文粘贴到软件左边的文字区。如果出现红色的 ✕，点开它，把提示发给 AI 让它改。</li><li lang="en">Paste everything it writes into the text on the left side of RippleTeX. If a red ✕ appears, click it, send the messages to the AI and let it correct them.</li></ol>
+<h2><span lang="zh">提示词全文</span><span lang="en">The full prompt</span></h2><pre id="prompt" tabindex="0">You write music as RippleTeX files: for piano, or for voice, strings, flute and piano together. Write the piece I describe, or copy the score I attach, as one complete .tex file. Output only the file, in a code block.
+
+# A complete file
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=16mm]{geometry}
+\usepackage{rippletex}
+\begin{document}
+\ScoreHeader{Title}{Subtitle}{Composer}
+\begin{score}[time=4/4,key=G,tempo=Andante 72]
+t: \slur{(D5,1/4)(B4,1/8)(C5)}(F#4A4D5,1/2)
+b: (G2,1/8)(D3)(B3)(D3)(D3,1/2)
+p: @1 down @3 change
+@1 mid: p
+@1 mid: &lt;
+@3 mid: !
+|
+t: (G4,1/1)
+b: (G2D3,1/1)
+p: @1 change @4 up
+\end{score}
+\end{document}
+
+Leave subtitle or composer empty as {}. A file may hold several scores with text between them.
+
+# Bars and staves
+
+- A line with only | separates two bars. Number the bar that follows: | %2. Do not put | after the last bar.
+- t: is the treble staff, usually the right hand. If it is silent, write t: (R).
+- b: is the bass staff, usually the left hand. It may be left out where it is silent.
+- Every t: and b: line must fill its bar exactly. In 4/4 the lengths add up to a whole note, in 3/4 and 6/8 to a dotted half note.
+- Upbeat: the option pickup=1/4. The first bar then has only this length.
+
+# Notes
+
+- (C5,1/4) is a pitch and a length. C4 is middle C.
+- Lengths: 1/1 1/2 1/4 1/8 1/16 1/32 1/64. Dots: 1/4. and 1/4.. Three beats in 4/4 are 1/2. and five eighths are (C5,1/2)~(+,1/8). Other fractions and decimals such as 3/4, 0.75, 5/8, 1/5 or 1/12 are understood too, always as parts of a whole note. Never count in beats: a quarter note is 1/4, not 1.
+- A left-out length is the same as before: (C5,1/8)(D5)(E5)(F5)
+- Chord, lowest note first: (C4E4G4,1/2)
+- Rest (R,1/4), full-bar rest (R), invisible rest (S,1/4)
+- Accidentals: F#4 Bb4 F##4 Bbb4, reminder natural Fn4
+- Write the pitch that sounds. The key signature changes nothing by itself: in G major every F sharp is written F#, and F means F natural.
+- Same note again: (C4,1/8)*4
+- Tie: (C4,1/2)~(+,1/4). + is the tied note or chord. It works across bars: (C4,1/1)~ and then (+,1/2) in the next bar. To tie one note of a chord: (C4~E4,1/4)(C4G4,1/4)
+
+# Several voices in one staff
+
+Independent voices, each filling the bar:
+t1: (E5,1/2)(D5,1/2)
+t2: (C5,1/4)(B4,1/4)(B4,1/2)
+b1: (S,1/4)(G3,1/4)(S,1/4)(G3,1/4)
+b2: (C3,1/1)
+Up to three in a staff: t1: t2: t3: and b1: b2: b3:. Use t1: in place of t:.
+
+Or one note that enters on a beat while others are held:
+t: (G4,1/1)
+b: (C3,1/1)(G3,1/4,@2)(E3,1/4,@4)
+
+# Marks on a note
+
+In square brackets after the note, separated by spaces: (C5,1/4)[accent 3]
+- staccato accent tenuto marcato fermata
+- trill mordent invertedMordent turn invertedTurn tremolo
+- arp arpUp arpDown. One arpeggio over both staves: arpBoth on both chords.
+- Fingers 1 to 5, from the lowest note up: (C4E4G4,1/4)[1 3 5]
+- slurOn slurOff for slurs that overlap or go from one voice or staff to another.
+
+# Groups
+
+- \slur{(C5,1/4)(D5)} \phrase{...}: may cross bars. Open in one bar and close in a later one.
+- \triplet{(C5,1/8)(D5)(E5)} fills 1/4. \tuplet[5/4]{(C5,1/16)(D5)(E5)(F5)(G5)}: 5 in the time of 4.
+- Before a main note: \acciaccatura{(D5,1/8)}(C5,1/4), \appoggiatura{(D5,1/8)}(C5,1/2), \grace{(B4,1/16)(C5)}(D5,1/4). Grace notes take no time in the bar.
+- \octaveUp{} 8va, \octaveDown{} 8vb, \doubleOctaveUp{} 15ma, \doubleOctaveDown{} 15mb. Write the pitch that sounds: \octaveUp{(C6,1/4)} prints C5 under 8va. May cross bars.
+- \below{} in t: prints notes on the bass staff. \above{} in b: prints notes on the treble staff.
+- \beam{} \noBeam{} \stemUp{} \stemDown{}: only if the automatic choice is wrong.
+- \cadenza{}: free rhythm, the bar becomes as long as its notes.
+- \repeat[2]{...} writes music twice. \transpose[+5]{...} moves it by semitones.
+- \definePattern{Wave}{(C3,1/8)(G3)(E4)(G3)} before \begin{score}, then \usePattern{Wave}.
+
+# Signs on their own line in a bar
+
+@beat place: text. The place is top, mid (between the staves) or bottom. Beats may be fractions: @2.5 or @2+1/3.
+@1 top: dolce
+@1 mid: mf
+- Dynamics: pppp ppp pp p mp mf f ff fff sf sfz fp
+- Hairpins: @1 mid: &lt; or @1 mid: &gt; begins one. @3 mid: ! must end it, in the same or a later bar.
+- These words also change the playing: rit. rall. accel. a tempo cresc. dim.
+- Pedal: p: @1 down @3 change @4 up. Also half, 1/4, 3/4, sustain 96, sost down, sost up, una corda, tre corde. A pedal stays down until up.
+- Changes from this bar on: key: Em, time: 3/4, tempo: Allegro 120, clef: b treble, clef: b bass @3, melody: left. Each on its own line.
+
+# Several instruments
+
+For piano alone, use only t: b: p: as above. With other instruments, set each one first and name it in every bar:
+
+\begin{score}[time=4/4,key=C,tempo=Andante 76]
+\part1 = Voice
+\part2 = Violin
+\part3 = Piano
+\part1 % Voice
+(E4,1/4)(E4,1/8)(G4)(A4,1/2)
+lr = A- ma- zing _
+@1 mid: mp
+\part3 % Piano
+t: (C4E4,1/1)
+b: (C3,1/2)(G2,1/2)
+p: @1 down @4.5 up
+| %2
+\part1 % Voice
+(G4,1/1)
+lr = grace
+\part2 % Violin
+\slur{(E5,1/2)(D5,1/2)}
+@1 mid: p
+\part3 % Piano
+t: (B3D4,1/1)
+b: (G2,1/1)
+\end{score}
+
+- \part1 = Name stands once, right after \begin{score}[...]. Names: Voice, Soprano, Alto, Tenor, Bass, Violin, Viola, Cello, Double Bass, Flute, Piano and others. No space between \part and its number.
+- Two of a kind: \part1 = Violin[1] and \part2 = Violin[2]. Two pianos in the same way.
+- In every bar, \part1 on its own line says whose lines follow. Write its name behind it as a comment: \part1 % Voice. Other instruments have one staff: write the notes directly, without t:. Only a piano has t: and b:.
+- An instrument that rests for the whole bar is left out of that bar. At least one instrument stands in every bar.
+- Dynamics, hairpins, words, slurs and pedal under \part1 belong to that instrument. Every instrument needs its own dynamics.
+- key:, time:, tempo:, volta: and repeats are shared. Write them once in the bar, before the first \part.
+- Lyrics: lr = under the notes of a voice, one syllable for each note that is struck. _ holds the syllable over one more note. A hyphen at the end joins syllables: A- ma- zing. A tied note gets no syllable. Chinese: one character for each note, with spaces. Second verse: lr2 =
+- Clefs are automatic: viola alto, cello and bass voices bass, the rest treble. Another one: \part2 = Cello, clef=tenor. In the middle: clef: t treble
+- Strings: [downBow] [upBow] on a note, @1 top: pizz. to pluck, @1 top: arco for the bow again. Voice: [breath]
+- melody = 2 in a bar gives the melody to \part2 from there on. Usually it is found automatically.
+- Write the pitch that sounds, also for instruments that are written in another key. Ranges: violin G3 and higher, viola C3, cello C2, flute C4.
+
+# Repeats and jumps
+
+These lines stand in place of |
+- |: begins a repeat, :| ends it, || is a double bar.
+- First and second ending: volta: 1 on a line in the last bar before :|, and volta: 2 in the bar after it.
+- Jumps, at most one in a piece. @1 top: Segno and @1 top: Coda stand in the bar where the music lands. On the last beat of a bar stand To Coda, Fine, D.C., D.S., D.C. al Fine, D.C. al Coda, D.S. al Fine, D.S. al Coda, for example @4 top: D.S. al Coda
+- Line and page breaks, on a line between two bars: \systemBreak \pageBreak \noBreak
+
+# Score options
+
+In the square brackets after \begin{score}, separated by commas:
+- time=3/4, key=Bb (minor: key=Em), tempo=Andante 72 (quarter notes a minute), pickup=1/4
+- style=natural, romantic, impressionist, classical, baroque or jazz. swing=50 to 75 for jazz.
+- playback=strict plays only what is written. melody=left or both if the tune is not in the right hand.
+- rubato, voicing, breathing, humanization: 0 to 2, 1 is normal.
+- bars=4 in a line, staffSize=12 to 32, staffDistance=20 to 120, systemDistance=0 to 200, pedalDistance=0 to 100, measureNumbers=false, showInstrument=true
+
+# Check the bars
+
+Most errors are bars with a wrong length, so do this before you answer. For every line of notes, count in eighths: 1/16 is half, 1/8 is 1, 1/4. is 3, 1/4 is 2, 1/2 is 4, 1/2. is 6, 1/1 is 8. Each line must make 8 in 4/4, 6 in 3/4 and 6/8, 4 in 2/4. Rests count as well. If a line does not fit:
+1. Look at the score again. Most often a length is misread, a rest is missed, or a barline is in the wrong place.
+2. Never move notes into the next bar, change the meter, or add rests only to make the sum right.
+3. The number of bars and the notes in each bar must be those of the score.
+
+# Common mistakes
+
+- Numbered notation (jianpu) read wrongly: a digit alone is 1/4, one line under it 1/8, two lines 1/16, each dash after it adds 1/4, so 5 - - is 1/2. and 0 is a rest. A dot after a digit makes it half as long again. A curve over two equal digits is a tie. A dot above or below is an octave higher or lower. 1=E means E major, so 1 is E, 3 is G#, 4 is A, 7 is D#. Copy the barlines of the score.
+- Sharps or flats of the key signature left out.
+- With several instruments: a line before any \part in a bar, t: under a violin or a voice, or more or fewer syllables than notes.
+- A hairpin without !, or a slur without its closing brace.
+- Ties between different pitches. Use \slur for those.
+- Commands of other programs, such as \time, \relative or c'4. Use only what is described here.
+
+When you copy a score, go bar by bar: clef and key first, then every pitch from its line or space, then the lengths, then slurs, dynamics, pedal and fingering. Keep the number of bars. Do not invent what you cannot read. Put a comment such as % bar 12 unclear on its own line instead.</pre></main>
+<script src="site.js?v=2.0"></script><script>
+const b=document.getElementById('copy'),d=document.getElementById('done');let ok=null,tm;const tell=()=>d.textContent=ok===null?'':ok?(zh()?'已复制，去粘贴给 AI 吧':'Copied. Now paste it into a chat with an AI'):(zh()?'没有复制成功，请在下面选中全文复制':'That did not work. Please select the text below and copy it');onLang.push(tell);
+b.onclick=async()=>{const p=document.getElementById('prompt');ok=await copyText(p.textContent);if(!ok)getSelection().selectAllChildren(p);tell();clearTimeout(tm);tm=setTimeout(()=>{ok=null;tell()},6000)};</script></body></html>
